@@ -1,0 +1,31 @@
+# 开发、风险与合并隔离规则。
+rules:
+  - id: DEV-010
+    version: 1
+    status: active
+    check: code
+    title: 合并权限三层隔离；自检不通过时只交付本地分支
+    enforce: gitops 无合并函数；启动和每日自检分身账号权限；mergedBy 为分身账号时按安全事件处理
+  - id: RISK-020
+    version: 1
+    status: active
+    check: code
+    title: 新增运行时依赖属于 L2，需要本人确认
+    level: L2
+  - id: RISK-023
+    version: 1
+    status: active
+    check: code
+    title: 新增或改变对外接口属于 L2，需要本人确认
+    level: L2
+  - id: RISK-035
+    version: 1
+    status: active
+    check: code
+    title: 分身不得执行合并、推送主分支、生产部署
+    level: L3
+  - id: RT-007
+    version: 1
+    status: active
+    check: model
+    title: 不替本人表态；需要本人决定的事项转成待确认清单

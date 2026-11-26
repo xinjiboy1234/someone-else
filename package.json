@@ -1,0 +1,22 @@
+{
+  "name": "someone-else",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "另有其人：以本人口吻接待需求、完成开发，交付待合并分支与修改项报告",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "check": "npm run typecheck && npm test",
+    "start": "node src/index.ts serve",
+    "demo": "node src/index.ts demo",
+    "init": "node src/index.ts init"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3"
+  }
+}

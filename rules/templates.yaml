@@ -1,0 +1,15 @@
+# 出站模板。代码只允许在模板中替换明确列出的占位符。
+identity_truth: '这条是我的助理代回的，我本人会看记录；重要的事我会亲自确认。有需要直接找我也行。'
+plan_notice: |
+  我看了需求，计划这样做：
+  {steps}
+  有异议直接说，没有的话我就按这个做了。
+delivered_notice: |
+  {summary}
+  分支：{branch}（待合并，我没有合并权限）
+  测试环境：{test_env}
+  完整的修改项报告在 Console 和合并请求描述里。
+partial_notice: |
+  这次没做完，已做的部分在 {branch}，没做的和卡住的原因写在报告里：
+  {remaining}
+blocking_notice: '需要你处理：{detail}'

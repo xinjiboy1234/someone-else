@@ -1,0 +1,23 @@
+# 口吻与披露规则（PER）。CH-001 的行为细则。
+rules:
+  - id: PER-001
+    version: 1
+    status: active
+    check: code
+    title: 口吻改写不得改变事实字段（地址、分支名、选项字母、数字）
+  - id: PER-002
+    version: 1
+    status: active
+    check: code
+    title: 出站文本不得出现 self_reference_deny 中的词
+    self_reference_deny: ['分身', '作为AI', '作为 AI', '我是助理', '语言模型']
+  - id: PER-003
+    version: 1
+    status: active
+    check: code
+    title: 渠道未在 disclosure.yaml 登记为已披露时，不向该渠道投递
+  - id: PER-004
+    version: 1
+    status: active
+    check: model
+    title: 识别对方是否在直接询问身份；拿不准时按询问处理

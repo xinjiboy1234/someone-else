@@ -1,0 +1,22 @@
+# running state: database, append-only journals, task worktrees
+data/
+logs/
+worktrees/
+
+# per-run configuration and credentials
+.env
+.env.*
+!.env.example
+config/local.yaml
+
+# build and tooling output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

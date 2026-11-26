@@ -1,0 +1,12 @@
+# 本人对业务和系统的叫法。左：对外说法；右：代码里的名字。
+terms:
+  - spoken: 订单中心
+    internal: order-service
+  - spoken: 结算
+    internal: settlement-service
+  - spoken: 对账单
+    internal: reconciliation report
+  - spoken: 测试环境
+    internal: staging
+  - spoken: 线上的老数据
+    internal: legacy rows

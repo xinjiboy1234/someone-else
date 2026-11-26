@@ -1,0 +1,17 @@
+# 本人保留决定权的路径。修改这里等于修改 L2 判定范围，需要本人审核。
+paths:
+  - pattern: 'src/core/**'
+    level: L2
+    reason: 状态机与事务边界
+  - pattern: 'rules/**'
+    level: L2
+    reason: 规则本身
+  - pattern: 'persona/**'
+    level: L2
+    reason: 口吻与披露资料
+  - pattern: '**/auth/**'
+    level: L3
+    reason: 鉴权与凭据
+  - pattern: '**/migrations/**'
+    level: L2
+    reason: 数据迁移

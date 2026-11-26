@@ -1,0 +1,14 @@
+# 每个渠道是否已经由本人披露「部分回复由助理代答」。未披露的渠道 sender 拒绝投递（PER-003）。
+channels:
+  console_simulated:
+    disclosed: true
+    method: 模拟同事页面的固定说明
+    date: '2026-11-20'
+  wecom:
+    disclosed: false
+    method: ''
+    date: ''
+  webhook:
+    disclosed: false
+    method: ''
+    date: ''

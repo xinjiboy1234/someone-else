@@ -1,0 +1,48 @@
+# 运行配置。凭据一律从环境变量读取，不写在这里。
+repo:
+  path: .
+  main_branch: main
+  remote: origin
+  push_remote_branch: true
+  platform: github
+  owner: ''
+  agent_account: ''
+
+worktrees_dir: worktrees
+test_deploy_command: ''
+plan_gate: wait
+
+console:
+  host: 127.0.0.1
+  port: 55660
+  simulate: true
+
+journal:
+  retention_days: 180
+  max_bytes_per_task: 10485760
+
+runner:
+  provider: faux
+  command: ''
+  timeout_ms: 600000
+
+limits:
+  max_questions_per_round: 3
+  max_questions_per_task: 5
+
+# 模型 API。生效条件：runner.provider=command，且 runner.command 指向 src/llm/adapter.ts。
+# 切换厂商：改 active，或设环境变量 TWIN_LLM_PROVIDER（deepseek / qwen / openai / claude）。
+# 临时换模型：TWIN_LLM_MODEL。API key 只从各 provider 的 api_key_env 读取，不写在这里。
+# base_url、api_key_env 等有内置默认值，这里只写要覆盖的字段。
+llm:
+  active: deepseek
+  timeout_ms: 120000
+  providers:
+    deepseek:
+      model: deepseek-chat
+    qwen:
+      model: qwen-plus
+    openai:
+      model: gpt-5
+    claude:
+      model: claude-sonnet-5-5

@@ -1,0 +1,23 @@
+# 询问章法。CLR-001～010 沿用原设计，CLR-011～014 是本方案的补充。
+params:
+  max_questions_per_round: 3
+  max_questions_per_task: 5
+  first_round_only_new: true
+  skip_if_familiar: true
+  familiar_days: 30
+
+rules:
+  - { id: CLR-001, version: 1, status: active, check: model, title: 先查代码、文档和判例，查过才允许提问 }
+  - { id: CLR-002, version: 2, status: active, check: model, title: 每个问题都要能用一个字母回答 }
+  - { id: CLR-003, version: 1, status: active, check: model, title: 提问前先用一句话复述理解 }
+  - { id: CLR-004, version: 1, status: active, check: code, title: 一轮最多 max_questions_per_round 个问题 }
+  - { id: CLR-005, version: 1, status: active, check: model, title: 猜错代价高的需求口径必须得到答复才能开发 }
+  - { id: CLR-006, version: 1, status: active, check: model, title: 选项带推荐答案，并说明推荐理由 }
+  - { id: CLR-007, version: 1, status: active, check: model, title: 一次把所有必要问题问完，不挤牙膏 }
+  - { id: CLR-008, version: 1, status: active, check: code, title: 问题编号，选项用字母 }
+  - { id: CLR-009, version: 1, status: active, check: code, title: 解析「AA」「1A 2B」「都按你说的」这类简写 }
+  - { id: CLR-010, version: 1, status: active, check: model, title: 用对方的业务词复述，不用内部代号 }
+  - { id: CLR-011, version: 1, status: active, check: code, title: 候选问题按 5.3 过滤；能查到的、对方看不出区别的、低代价的不问 }
+  - { id: CLR-012, version: 1, status: active, check: code, title: 低代价假设写入修改项报告和交付说明，不进入澄清 }
+  - { id: CLR-013, version: 1, status: active, check: code, title: 第 2 轮起只追问上一轮答复带出的新疑问 }
+  - { id: CLR-014, version: 1, status: active, check: model, title: costIfWrong 判断：错误会进入数据、对账、对外展示，或返工超过半天，为 high }
